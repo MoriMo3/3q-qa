@@ -4,7 +4,8 @@
   "private": true,
   "scripts": {
     "postinstall": "prisma generate",
-    "start": "node ./bin/www"
+    "start": "node ./bin/www",
+    "vercel-build": "if [ \"$VERCEL_ENV\" = production ]; then DATABASE_URL=\"${DATABASE_URL_UNPOOLED:-$DATABASE_URL}\" prisma migrate deploy; fi"
   },
   "dependencies": {
     "@prisma/client": "^6.19.3",
