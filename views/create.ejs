@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>質問投稿</title>
+    <link rel="stylesheet" href="/stylesheets/style.css" />
+  </head>
+  <body>
+    <h1>質問を投稿する</h1>
+
+    <form action="/create" method="POST">
+      <p>
+        <label>
+          質問タイトル
+          <input type="text" name="title" maxlength="100" required />
+        </label>
+      </p>
+
+      <p>
+        <label>
+          質問内容
+          <textarea name="content" maxlength="2000" required></textarea>
+        </label>
+      </p>
+
+      <p>
+        <label>
+          投稿者名
+          <input type="text" name="authorName" maxlength="50" required />
+        </label>
+      </p>
+
+      <p>
+        <label>
+          カテゴリ
+          <select name="category" required>
+            <option value="">選択してください</option>
+            <option value="CLASS">授業</option>
+            <option value="EXTRACURRICULAR">課外活動</option>
+            <option value="OTHER">その他</option>
+          </select>
+        </label>
+      </p>
+
+      <button type="submit">投稿する</button>
+    </form>
+
+    <p><a href="/">一覧に戻る</a></p>
+  </body>
+</html>

@@ -1,0 +1,13 @@
+<!DOCTYPE html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>エラー <%= status %></title>
+    <link rel="stylesheet" href="/stylesheets/style.css" />
+  </head>
+  <body>
+    <h1><%= status === 404 ? 'ページが見つかりません' : '処理を完了できませんでした' %></h1>
+    <p><a href="/">質問一覧に戻る</a></p>
+  </body>
+</html>

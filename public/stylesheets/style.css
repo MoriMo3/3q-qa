@@ -1,0 +1,73 @@
+:root {
+  font: 16px/1.6 system-ui, sans-serif;
+  color: #192738;
+  background: #f5f7fb;
+}
+
+body {
+  max-width: 48rem;
+  margin: 2rem auto;
+  padding: 0 1rem;
+}
+
+a {
+  color: #1557a5;
+}
+
+.question-card, .answer-card, .search-form {
+  margin-block: 1rem;
+  padding: 1rem 1.25rem;
+  border: 1px solid #dce4ee;
+  border-radius: 0.6rem;
+  background: #fff;
+  overflow-wrap: anywhere;
+}
+
+.question-card > :first-child, .answer-card > :first-child {
+  margin-top: 0;
+}
+
+.search-form, .actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 0.75rem;
+}
+
+.search-form p, .actions form {
+  margin: 0;
+}
+
+.search-form label {
+  display: block;
+}
+
+input, select, textarea, button {
+  box-sizing: border-box;
+  max-width: 100%;
+  padding: 0.45rem 0.65rem;
+  border: 1px solid #8495aa;
+  border-radius: 0.3rem;
+  font: inherit;
+}
+
+textarea {
+  width: 100%;
+}
+
+button {
+  border-color: #1557a5;
+  background: #1557a5;
+  color: #fff;
+  cursor: pointer;
+}
+
+button.danger {
+  border-color: #9d3535;
+  background: #fff;
+  color: #9d3535;
+}
+
+.post-content {
+  white-space: pre-wrap;
+}

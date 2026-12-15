@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title><%= question.title %></title>
+    <link rel="stylesheet" href="/stylesheets/style.css" />
+  </head>
+
+  <body>
+    <p><a href="/">質問一覧に戻る</a></p>
+
+    <article class="question-card">
+      <h1><%= question.title %></h1>
+
+      <p>カテゴリ: <%= categoryLabel %></p>
+      <p>投稿者: <%= question.authorName %></p>
+
+      <p>
+        投稿日時:
+        <%= question.createdAt.toLocaleString('ja-JP') %>
+      </p>
+
+      <p class="post-content"><%= question.content %></p>
+    </article>
+
+    <div class="actions">
+      <a href="/edit/<%= question.id %>">質問を編集する</a>
+      <form action="/questions/<%= question.id %>/delete" method="post"
+        onsubmit="return confirm('この質問とすべての回答を削除しますか？')">
+        <button type="submit" class="danger">質問を削除する</button>
+      </form>
+    </div>
+
+    <h2>回答</h2>
+
+    <% if (question.answers.length === 0) { %>
+      <p>まだ回答はありません。</p>
+    <% } %>
+
+    <% for (const answer of question.answers) { %>
+      <article class="answer-card">
+        <p class="post-content"><%= answer.content %></p>
+        <p>回答者: <%= answer.responderName %></p>
+        <form action="/questions/<%= question.id %>/answers/<%= answer.id %>/delete" method="post"
+          onsubmit="return confirm('この回答を削除しますか？')">
+          <button type="submit" class="danger">回答を削除する</button>
+        </form>
+      </article>
+    <% } %>
+
+    <h2>回答を投稿する</h2>
+
+    <form action="/questions/<%= question.id %>/answers" method="post">
+    <p>
+        <label for="responderName">回答者名</label><br />
+        <input
+        type="text"
+        id="responderName"
+        name="responderName"
+        maxlength="50"
+        required
+        />
+    </p>
+
+    <p>
+        <label for="content">回答内容</label><br />
+        <textarea
+        id="content"
+        name="content"
+        rows="6"
+        maxlength="2000"
+        required
+        ></textarea>
+    </p>
+
+    <button type="submit">回答を投稿する</button>
+    </form>
+  </body>
+</html>

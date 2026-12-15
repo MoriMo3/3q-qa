@@ -1,0 +1,41 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum Category {
+  CLASS
+  EXTRACURRICULAR
+  OTHER
+}
+
+model Question {
+  id         Int      @id @default(autoincrement())
+  title      String   @db.VarChar(100)
+  content    String   @db.Text
+  authorName String   @db.VarChar(50)
+  category   Category
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+  answers    Answer[]
+
+  @@index([createdAt])
+  @@index([category])
+}
+
+model Answer {
+  id            Int      @id @default(autoincrement())
+  questionId    Int
+  responderName String   @db.VarChar(50)
+  content       String   @db.Text
+  createdAt     DateTime @default(now())
+
+  question Question @relation(fields: [questionId], references: [id], onDelete: Cascade)
+
+  @@index([questionId])
+  @@index([createdAt])
+}

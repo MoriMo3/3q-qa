@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>質問を編集する</title>
+    <link rel="stylesheet" href="/stylesheets/style.css" />
+  </head>
+
+  <body>
+    <h1>質問を編集する</h1>
+
+    <form action="/edit/<%= question.id %>" method="post">
+      <p>
+        <label for="title">タイトル</label><br />
+        <input
+          type="text"
+          id="title"
+          name="title"
+          value="<%= question.title %>"
+          maxlength="100"
+          required
+        />
+      </p>
+
+      <p>
+        <label for="content">質問内容</label><br />
+        <textarea
+          id="content"
+          name="content"
+          rows="8"
+          maxlength="2000"
+          required
+        ><%= question.content %></textarea>
+      </p>
+
+      <p>
+        <label for="authorName">投稿者名</label><br />
+        <input
+          type="text"
+          id="authorName"
+          name="authorName"
+          value="<%= question.authorName %>"
+          maxlength="50"
+          required
+        />
+      </p>
+
+      <p>
+        <label for="category">カテゴリ</label><br />
+        <select id="category" name="category" required>
+          <option value="CLASS"
+            <%= question.category === 'CLASS' ? 'selected' : '' %>>
+            授業
+          </option>
+
+          <option value="EXTRACURRICULAR"
+            <%= question.category === 'EXTRACURRICULAR' ? 'selected' : '' %>>
+            課外活動
+          </option>
+
+          <option value="OTHER"
+            <%= question.category === 'OTHER' ? 'selected' : '' %>>
+            その他
+          </option>
+        </select>
+      </p>
+
+      <button type="submit">変更を保存する</button>
+    </form>
+
+    <p>
+      <a href="/questions/<%= question.id %>">詳細画面に戻る</a>
+    </p>
+  </body>
+</html>

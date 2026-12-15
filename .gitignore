@@ -1,0 +1,13 @@
+node_modules
+# Keep environment variables out of version control
+.env
+.env.*
+.vercel/
+.DS_Store
+.agents/
+.claude/
+.cursor/
+.devin/
+prisma-skills-backup.ts
+
+/generated/prisma

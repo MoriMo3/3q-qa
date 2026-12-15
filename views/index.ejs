@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>質問一覧</title>
+    <link rel="stylesheet" href="/stylesheets/style.css" />
+  </head>
+
+  <body>
+    <h1>授業質問・解決Q&A</h1>
+
+    <p>
+      <a href="/create">質問を投稿する</a>
+    </p>
+
+    <form action="/" method="get" class="search-form" aria-label="質問検索">
+      <p>
+        <label for="q">キーワード</label>
+        <input type="search" id="q" name="q" value="<%= keyword %>" placeholder="タイトル・質問内容" />
+      </p>
+      <p>
+        <label for="category">カテゴリ</label>
+        <select id="category" name="category">
+          <option value="">すべて</option>
+          <% for (const [value, label] of Object.entries(categoryLabels)) { %>
+            <option value="<%= value %>" <%= category === value ? 'selected' : '' %>><%= label %></option>
+          <% } %>
+        </select>
+      </p>
+      <button type="submit">検索</button>
+      <% if (keyword || category) { %>
+        <a href="/">条件をクリア</a>
+      <% } %>
+    </form>
+
+    <h2><%= keyword || category ? '検索結果' : '質問一覧' %></h2>
+
+    <% if (questions.length === 0) { %>
+      <p><%= keyword || category ? '条件に一致する質問はありません。' : 'まだ質問は投稿されていません。' %></p>
+    <% } %>
+
+    <% for (const question of questions) { %>
+      <article class="question-card">
+        <h3>
+          <a href="/questions/<%= question.id %>">
+            <%= question.title %>
+          </a>
+        </h3>
+
+        <p>
+          カテゴリ:
+          <%= categoryLabels[question.category] %>
+        </p>
+
+        <p>投稿者: <%= question.authorName %></p>
+
+        <p>
+          投稿日時:
+          <%= question.createdAt.toLocaleString('ja-JP') %>
+        </p>
+
+        <p><%= question.content %></p>
+      </article>
+    <% } %>
+  </body>
+</html>
