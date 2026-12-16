@@ -14,6 +14,11 @@ function readUsername(value) {
   return typeof value === 'string' ? value.trim().toLowerCase() : '';
 }
 
+function usernameFitsIndex(username) {
+  // PostgreSQLの一意インデックスに収まるサイズにする。
+  return Buffer.byteLength(username, 'utf8') <= 2000;
+}
+
 router.get('/', (req, res) => res.redirect(req.user ? '/' : '/users/login'));
 
 router.get('/register', (req, res) => {
@@ -30,9 +35,11 @@ router.post('/register', verifyForm, async (req, res, next) => {
   if (req.user) return res.redirect(303, '/');
   const username = readUsername(req.body.username);
   const password = req.body.password;
-  if (!/^[a-z0-9_]{3,32}$/.test(username) || !validPassword(password)) {
-    return showForm(req, res, 'register', username.slice(0, 32),
-      'ユーザー名は英数字とアンダースコアで3〜32文字、パスワードは8〜128バイトで入力してください。', 400);
+  if (!usernameFitsIndex(username)) {
+    return showForm(req, res, 'register', '', 'ユーザー名が長すぎます。', 400);
+  }
+  if (!username || !validPassword(password)) {
+    return showForm(req, res, 'register', username, 'ユーザー名とパスワードを入力してください。', 400);
   }
 
   try {
@@ -55,8 +62,11 @@ router.post('/login', verifyForm, async (req, res, next) => {
   const username = readUsername(req.body.username);
   const password = req.body.password;
   const message = 'ユーザー名またはパスワードが違います。';
-  if (!/^[a-z0-9_]{3,32}$/.test(username) || !validPassword(password)) {
-    return showForm(req, res, 'login', username.slice(0, 32), message, 401);
+  if (!usernameFitsIndex(username)) {
+    return showForm(req, res, 'login', '', message, 401);
+  }
+  if (!username || !validPassword(password)) {
+    return showForm(req, res, 'login', username, message, 401);
   }
 
   try {

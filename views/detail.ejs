@@ -67,8 +67,7 @@
               </form>
             <% } %>
             <% if (currentUser.id === answer.authorId) { %>
-              <form action="/questions/<%= question.id %>/answers/<%= answer.id %>/delete" method="post"
-                onsubmit="return confirm('この回答を削除しますか？')">
+              <form action="/questions/<%= question.id %>/answers/<%= answer.id %>/delete" method="post">
                 <%- include('partials/csrf') %>
                 <button type="submit" class="danger">回答を削除する</button>
               </form>
@@ -92,7 +91,6 @@
         id="responderName"
         name="responderName"
         value="<%= currentUser.username %>"
-        maxlength="50"
         required
         />
     </p>
@@ -103,7 +101,6 @@
         id="content"
         name="content"
         rows="6"
-        maxlength="2000"
         required
         ></textarea>
     </p>

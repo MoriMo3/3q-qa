@@ -14,21 +14,21 @@
       <p>
         <label>
           質問タイトル
-          <input type="text" name="title" maxlength="100" required />
+          <input type="text" name="title" required />
         </label>
       </p>
 
       <p>
         <label>
           質問内容
-          <textarea name="content" maxlength="2000" required></textarea>
+          <textarea name="content" required></textarea>
         </label>
       </p>
 
       <p>
         <label>
           投稿者名
-          <input type="text" name="authorName" value="<%= currentUser.username %>" maxlength="50" required />
+          <input type="text" name="authorName" value="<%= currentUser.username %>" required />
         </label>
       </p>
 

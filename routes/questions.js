@@ -65,10 +65,6 @@ router.post('/:id/answers', requireLogin, async function(req, res, next) {
     return res.status(400).send('回答者名と回答内容を入力してください。');
   }
 
-  if (responderName.length > 50 || content.length > 2000) {
-    return res.status(400).send('入力文字数が上限を超えています。');
-  }
-
   try {
     await prisma.answer.create({
       data: {

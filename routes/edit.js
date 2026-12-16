@@ -15,15 +15,10 @@ router.post('/:id', requireLogin, requireQuestionOwner, async function(req, res,
   const id = req.question.id;
   const title = String(req.body.title ?? '').trim();
   const content = String(req.body.content ?? '').trim();
-  const authorName = String(req.body.authorName ?? '').trim();
   const category = String(req.body.category ?? '');
 
-  if (!title || !content || !authorName || !categories.includes(category)) {
+  if (!title || !content || !categories.includes(category)) {
     return res.status(400).send('入力内容を確認してください。');
-  }
-
-  if (title.length > 100 || content.length > 2000 || authorName.length > 50) {
-    return res.status(400).send('入力文字数が上限を超えています。');
   }
 
   try {
@@ -35,7 +30,6 @@ router.post('/:id', requireLogin, requireQuestionOwner, async function(req, res,
       data: {
         title: title,
         content: content,
-        authorName: authorName,
         category: category
       }
     });

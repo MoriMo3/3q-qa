@@ -19,7 +19,6 @@
           id="title"
           name="title"
           value="<%= question.title %>"
-          maxlength="100"
           required
         />
       </p>
@@ -30,21 +29,8 @@
           id="content"
           name="content"
           rows="8"
-          maxlength="2000"
           required
         ><%= question.content %></textarea>
-      </p>
-
-      <p>
-        <label for="authorName">投稿者名</label><br />
-        <input
-          type="text"
-          id="authorName"
-          name="authorName"
-          value="<%= question.authorName %>"
-          maxlength="50"
-          required
-        />
       </p>
 
       <p>

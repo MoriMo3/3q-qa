@@ -1,0 +1,8 @@
+BEGIN;
+
+ALTER TABLE "User" ALTER COLUMN "username" TYPE TEXT;
+ALTER TABLE "Question" ALTER COLUMN "title" TYPE TEXT,
+    ALTER COLUMN "authorName" TYPE TEXT;
+ALTER TABLE "Answer" ALTER COLUMN "responderName" TYPE TEXT;
+
+COMMIT;

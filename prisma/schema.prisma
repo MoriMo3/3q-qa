@@ -15,7 +15,7 @@ enum Category {
 
 model User {
   id           Int       @id @default(autoincrement())
-  username     String    @unique @db.VarChar(32)
+  username     String    @unique
   passwordHash String
   questions    Question[]
   answers      Answer[]
@@ -35,9 +35,9 @@ model Session {
 
 model Question {
   id         Int      @id @default(autoincrement())
-  title      String   @db.VarChar(100)
+  title      String
   content    String   @db.Text
-  authorName String   @db.VarChar(50)
+  authorName String
   category   Category
   createdAt  DateTime @default(now())
   updatedAt  DateTime @updatedAt
@@ -55,7 +55,7 @@ model Question {
 model Answer {
   id            Int      @id @default(autoincrement())
   questionId    Int
-  responderName String   @db.VarChar(50)
+  responderName String
   content       String   @db.Text
   createdAt     DateTime @default(now())
   authorId      Int?

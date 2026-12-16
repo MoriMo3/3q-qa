@@ -5,9 +5,7 @@ const deriveKey = promisify(scrypt);
 const options = { N: 32768, r: 8, p: 3, maxmem: 64 * 1024 * 1024 };
 
 function validPassword(password) {
-  return typeof password === 'string' &&
-    Buffer.byteLength(password, 'utf8') >= 8 &&
-    Buffer.byteLength(password, 'utf8') <= 128;
+  return typeof password === 'string' && password.trim().length > 0;
 }
 
 async function hashPassword(password) {

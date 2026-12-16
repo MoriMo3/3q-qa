@@ -16,17 +16,14 @@
       <%- include('partials/csrf') %>
       <p>
         <label for="username">ユーザー名</label><br />
-        <input type="text" id="username" name="username" required minlength="3" maxlength="32"
+        <input type="text" id="username" name="username" required
           autocomplete="username" autocapitalize="none" value="<%= username %>" />
       </p>
       <p>
         <label for="password">パスワード</label><br />
-        <input type="password" id="password" name="password" required minlength="8" maxlength="128"
+        <input type="password" id="password" name="password" required
           autocomplete="<%= mode === 'register' ? 'new-password' : 'current-password' %>" />
       </p>
-      <% if (mode === 'register') { %>
-        <p>ユーザー名は英数字とアンダースコアで3〜32文字です。</p>
-      <% } %>
       <button type="submit"><%= mode === 'register' ? '登録してログイン' : 'ログイン' %></button>
     </form>
     <% if (mode === 'register') { %>

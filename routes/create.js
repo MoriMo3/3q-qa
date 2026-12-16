@@ -21,10 +21,6 @@ router.post('/', async function(req, res) {
     return res.status(400).send('入力内容を確認してください。');
   }
 
-  if (title.length > 100 || content.length > 2000 || authorName.length > 50) {
-    return res.status(400).send('入力文字数が上限を超えています。');
-  }
-
   try {
     await prisma.question.create({
       data: {
