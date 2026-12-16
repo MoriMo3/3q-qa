@@ -15,6 +15,11 @@
  * 「誤っている箇所の修正」「残りの基本機能を実装して公開まで進める」。
  * ローカルと公開先で、質問の登録・表示・編集・削除、回答の操作、
  * 検索、入力チェック、404の動作を確認した。
+ *
+ * 2026年12月16日の追加実装でもCodexを使用。
+ * 依頼は「ログイン・ユーザー管理、投稿者ごとの権限、ベストアンサー、いいねを追加する」。
+ * 対象は auth/ の認証処理とセッション、Prismaのモデルと移行、
+ * routes/ と views/ の権限チェック・回答操作・画面。
  */
 
 require('dotenv').config({ quiet: true });
@@ -25,6 +30,7 @@ var ejs = require('ejs');
 var path = require('path');
 var cookieParser = require('cookie-parser');
 var logger = require('morgan');
+var { loadSession, verifyForm } = require('./auth/session');
 
 var indexRouter = require('./routes/index');
 var usersRouter = require('./routes/users');
@@ -45,6 +51,11 @@ app.use(express.json());
 app.use(express.urlencoded({ extended: false }));
 app.use(cookieParser());
 app.use(express.static(path.join(__dirname, 'public')));
+app.use(loadSession);
+app.use(function(req, res, next) {
+  if (req.method === 'POST' && req.user) return verifyForm(req, res, next);
+  next();
+});
 
 app.use('/', indexRouter);
 app.use('/users', usersRouter);
@@ -68,7 +79,8 @@ app.use(function(err, req, res, next) {
   if (status >= 500) {
     console.error(err);
   }
-  res.status(status).render('error', { status });
+  const detail = status === 401 || status === 403 ? err.message : '';
+  res.status(status).render('error', { status, detail });
 });
 
 module.exports = app;

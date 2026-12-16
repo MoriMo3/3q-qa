@@ -8,6 +8,12 @@
   </head>
   <body>
     <h1><%= status === 404 ? 'ページが見つかりません' : '処理を完了できませんでした' %></h1>
+    <% if (detail) { %>
+      <p><%= detail %></p>
+    <% } %>
+    <% if (status === 401) { %>
+      <p><a href="/users/login">ログインする</a></p>
+    <% } %>
     <p><a href="/">質問一覧に戻る</a></p>
   </body>
 </html>

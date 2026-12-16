@@ -1,0 +1,12 @@
+<nav class="actions account-nav" aria-label="アカウント">
+  <% if (currentUser) { %>
+    <span><%= currentUser.username %> でログイン中</span>
+    <form action="/users/logout" method="post">
+      <%- include('csrf') %>
+      <button type="submit">ログアウト</button>
+    </form>
+  <% } else { %>
+    <a href="/users/login">ログイン</a>
+    <a href="/users/register">アカウント登録</a>
+  <% } %>
+</nav>

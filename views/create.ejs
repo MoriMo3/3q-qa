@@ -10,6 +10,7 @@
     <h1>質問を投稿する</h1>
 
     <form action="/create" method="POST">
+      <%- include('partials/csrf') %>
       <p>
         <label>
           質問タイトル
@@ -27,7 +28,7 @@
       <p>
         <label>
           投稿者名
-          <input type="text" name="authorName" maxlength="50" required />
+          <input type="text" name="authorName" value="<%= currentUser.username %>" maxlength="50" required />
         </label>
       </p>
 

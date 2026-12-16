@@ -71,3 +71,17 @@ button.danger {
 .post-content {
   white-space: pre-wrap;
 }
+
+.account-nav {
+  align-items: center;
+  margin-block: 1rem;
+}
+
+.best-answer {
+  border: 2px solid #31815c;
+  background: #f2fbf6;
+}
+
+.form-error {
+  color: #9d3535;
+}

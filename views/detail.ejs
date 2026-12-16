@@ -9,6 +9,7 @@
 
   <body>
     <p><a href="/">質問一覧に戻る</a></p>
+    <%- include('partials/account') %>
 
     <article class="question-card">
       <h1><%= question.title %></h1>
@@ -24,13 +25,16 @@
       <p class="post-content"><%= question.content %></p>
     </article>
 
-    <div class="actions">
-      <a href="/edit/<%= question.id %>">質問を編集する</a>
-      <form action="/questions/<%= question.id %>/delete" method="post"
-        onsubmit="return confirm('この質問とすべての回答を削除しますか？')">
-        <button type="submit" class="danger">質問を削除する</button>
-      </form>
-    </div>
+    <% if (currentUser?.id === question.authorId) { %>
+      <div class="actions">
+        <a href="/edit/<%= question.id %>">質問を編集する</a>
+        <form action="/questions/<%= question.id %>/delete" method="post"
+          onsubmit="return confirm('この質問とすべての回答を削除しますか？')">
+          <%- include('partials/csrf') %>
+          <button type="submit" class="danger">質問を削除する</button>
+        </form>
+      </div>
+    <% } %>
 
     <h2>回答</h2>
 
@@ -39,25 +43,55 @@
     <% } %>
 
     <% for (const answer of question.answers) { %>
-      <article class="answer-card">
+      <% const isBest = question.bestAnswerId === answer.id; %>
+      <article class="answer-card<%= isBest ? ' best-answer' : '' %>" id="answer-<%= answer.id %>">
+        <% if (isBest) { %>
+          <p><strong>ベストアンサー</strong></p>
+        <% } %>
         <p class="post-content"><%= answer.content %></p>
         <p>回答者: <%= answer.responderName %></p>
-        <form action="/questions/<%= question.id %>/answers/<%= answer.id %>/delete" method="post"
-          onsubmit="return confirm('この回答を削除しますか？')">
-          <button type="submit" class="danger">回答を削除する</button>
-        </form>
+        <p>いいね <%= answer._count.likes %>件</p>
+        <% if (currentUser) { %>
+          <div class="actions">
+            <% const liked = answer.likes.length > 0; %>
+            <form action="/questions/<%= question.id %>/answers/<%= answer.id %>/like" method="post">
+              <%- include('partials/csrf') %>
+              <button type="submit" name="action" value="<%= liked ? 'remove' : 'add' %>">
+                <%= liked ? 'いいねを取り消す' : 'いいね' %>
+              </button>
+            </form>
+            <% if (currentUser.id === question.authorId && !isBest) { %>
+              <form action="/questions/<%= question.id %>/answers/<%= answer.id %>/best" method="post">
+                <%- include('partials/csrf') %>
+                <button type="submit">ベストアンサーに選ぶ</button>
+              </form>
+            <% } %>
+            <% if (currentUser.id === answer.authorId) { %>
+              <form action="/questions/<%= question.id %>/answers/<%= answer.id %>/delete" method="post"
+                onsubmit="return confirm('この回答を削除しますか？')">
+                <%- include('partials/csrf') %>
+                <button type="submit" class="danger">回答を削除する</button>
+              </form>
+            <% } %>
+          </div>
+        <% } %>
       </article>
     <% } %>
 
     <h2>回答を投稿する</h2>
 
+    <% if (!currentUser) { %>
+      <p><a href="/users/login">ログインして回答を投稿する</a></p>
+    <% } else { %>
     <form action="/questions/<%= question.id %>/answers" method="post">
+    <%- include('partials/csrf') %>
     <p>
         <label for="responderName">回答者名</label><br />
         <input
         type="text"
         id="responderName"
         name="responderName"
+        value="<%= currentUser.username %>"
         maxlength="50"
         required
         />
@@ -76,5 +110,6 @@
 
     <button type="submit">回答を投稿する</button>
     </form>
+    <% } %>
   </body>
 </html>

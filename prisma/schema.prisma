@@ -13,6 +13,26 @@ enum Category {
   OTHER
 }
 
+model User {
+  id           Int       @id @default(autoincrement())
+  username     String    @unique @db.VarChar(32)
+  passwordHash String
+  questions    Question[]
+  answers      Answer[]
+  likes        AnswerLike[]
+  sessions     Session[]
+}
+
+model Session {
+  tokenHash String   @id @db.Char(64)
+  userId    Int
+  expiresAt DateTime
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([expiresAt])
+  @@index([userId])
+}
+
 model Question {
   id         Int      @id @default(autoincrement())
   title      String   @db.VarChar(100)
@@ -21,10 +41,15 @@ model Question {
   category   Category
   createdAt  DateTime @default(now())
   updatedAt  DateTime @updatedAt
-  answers    Answer[]
+  authorId     Int?
+  bestAnswerId Int?    @unique
+  author       User?   @relation(fields: [authorId], references: [id], onDelete: SetNull)
+  answers      Answer[] @relation("QuestionAnswers")
+  bestAnswer   Answer? @relation("BestAnswer", fields: [bestAnswerId], references: [id], onDelete: SetNull)
 
   @@index([createdAt])
   @@index([category])
+  @@index([authorId])
 }
 
 model Answer {
@@ -33,9 +58,24 @@ model Answer {
   responderName String   @db.VarChar(50)
   content       String   @db.Text
   createdAt     DateTime @default(now())
+  authorId      Int?
 
-  question Question @relation(fields: [questionId], references: [id], onDelete: Cascade)
+  question  Question @relation("QuestionAnswers", fields: [questionId], references: [id], onDelete: Cascade)
+  author    User?    @relation(fields: [authorId], references: [id], onDelete: SetNull)
+  bestOf    Question? @relation("BestAnswer")
+  likes     AnswerLike[]
 
   @@index([questionId])
   @@index([createdAt])
+  @@index([authorId])
+}
+
+model AnswerLike {
+  userId   Int
+  answerId Int
+  user     User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+  answer   Answer @relation(fields: [answerId], references: [id], onDelete: Cascade)
+
+  @@id([userId, answerId])
+  @@index([answerId])
 }

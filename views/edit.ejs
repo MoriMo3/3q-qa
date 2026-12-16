@@ -11,6 +11,7 @@
     <h1>質問を編集する</h1>
 
     <form action="/edit/<%= question.id %>" method="post">
+      <%- include('partials/csrf') %>
       <p>
         <label for="title">タイトル</label><br />
         <input

@@ -9,9 +9,14 @@
 
   <body>
     <h1>授業質問・解決Q&A</h1>
+    <%- include('partials/account') %>
 
     <p>
-      <a href="/create">質問を投稿する</a>
+      <% if (currentUser) { %>
+        <a href="/create">質問を投稿する</a>
+      <% } else { %>
+        <a href="/users/login">ログインして質問を投稿する</a>
+      <% } %>
     </p>
 
     <form action="/" method="get" class="search-form" aria-label="質問検索">

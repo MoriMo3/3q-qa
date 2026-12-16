@@ -1,9 +1,11 @@
 const express = require('express');
 const prisma = require('../prisma/client');
+const { requireLogin } = require('../auth/session');
 
 const router = express.Router();
 
 const categories = ['CLASS', 'EXTRACURRICULAR', 'OTHER'];
+router.use(requireLogin);
 
 router.get('/', function(req, res) {
   res.render('create');
@@ -29,6 +31,7 @@ router.post('/', async function(req, res) {
         title,
         content,
         authorName,
+        authorId: req.user.id,
         category
       }
     });
